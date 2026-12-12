@@ -191,7 +191,15 @@ button:disabled {
 }
 
 #full {
+  display: block;
+  max-width: 540px;
   width: 100%;
+  height: auto;
+  margin: 15px auto;
+}
+
+#full[hidden] {
+  display: none;
 }
 
 #auth label {
@@ -311,4 +319,11 @@ body[data-festive="candycane"] header {
   #fx {
     display: none;
   }
+}
+
+#board {
+  background-image: url("img/santa.webp");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
 }
