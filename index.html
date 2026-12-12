@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santa's Workshop Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="workshop">
+
+  <div id="fx"></div>
+
+  <header>
+    <h1>Santa's Workshop Puzzle</h1>
+    <p>Slide the tiles to repair the picture before the sleigh leaves.</p>
+  </header>
+
+  <main>
+    <section>
+      <form id="settings" class="row">
+        <label>Mode
+          <select name="theme">
+            <option value="snowman">Snowman</option>
+            <option value="santa">Santa</option>
+            <option value="gingerbread">Gingerbread</option>
+          </select>
+        </label>
+
+        <label>Size
+          <select name="board_size">
+            <option value="3">3x3</option>
+            <option value="4" selected>4x4</option>
+            <option value="6">6x6</option>
+            <option value="8">8x8</option>
+            <option value="10">10x10</option>
+          </select>
+        </label>
+
+        <label>Difficulty
+          <select name="difficulty">
+            <option value="auto">Adaptive</option>
+            <option value="easy">Easy</option>
+            <option value="normal">Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+
+        <label><input type="checkbox" name="numbers" checked> Numbers</label>
+        <label><input type="checkbox" name="sound"> Sound</label>
+        <label><input type="checkbox" name="night"> Night</label>
+      </form>
+
+      <p id="festive"></p>
+      <p id="goal"></p>
+
+      <p class="row">
+        <span>Time: <b id="time">0</b>s</span>
+        <span>Moves: <b id="moves">0</b></span>
+      </p>
+
+      <div id="board"></div>
+
+      <div class="row">
+        <button id="shuffle">Shuffle</button>
+        <button id="reset">Reset</button>
+        <button id="hint" disabled>Magic Hint</button>
+        <button id="preview" disabled>Preview</button>
+      </div>
+
+      <p id="status">Shuffle to start. Click a highlighted tile or use the arrow keys.</p>
+      <img id="full" alt="Finished picture preview" hidden>
+    </section>
+
+    <aside>
+      <section>
+        <h2>Account</h2>
+        <form id="auth">
+          <label>Username
+            <input name="username" autocomplete="username" required pattern="[A-Za-z0-9_]{3,20}">
+          </label>
+
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72">
+          </label>
+
+          <div class="row">
+            <button value="login">Sign in</button>
+            <button value="register">Register</button>
+          </div>
+        </form>
+
+        <p id="who" hidden>Signed in as <b></b> <button id="logout">Sign out</button></p>
+        <p id="server"></p>
+      </section>
+
+      <section>
+        <h2>Christmas story</h2>
+        <ol id="story">
+          <li>Sign in to play the story.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Your progress</h2>
+        <dl id="stats"></dl>
+
+        <h3>Gift inventory</h3>
+        <ul id="rewards"></ul>
+      </section>
+
+      <section>
+        <h2>Leaderboard</h2>
+        <p>Unassisted games, this size</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Player</th>
+              <th>Mode</th>
+              <th>Level</th>
+              <th>Moves</th>
+              <th>Time</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="leaders"></tbody>
+        </table>
+
+        <button id="refresh">Refresh</button>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>
