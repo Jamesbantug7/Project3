@@ -162,6 +162,23 @@ button:disabled {
   cursor: pointer;
 }
 
+#board button.tile {
+  color: white;
+  font-size: clamp(8px, calc(72px / var(--n)), 24px);
+  font-weight: bold;
+  text-shadow: 0 1px 3px #17251d;
+  background-color: #28553d;
+}
+
+#board button.tile.hinted {
+  box-shadow: inset 0 0 0 4px #d6a84b;
+}
+
+#board .blank {
+  min-width: 0;
+  visibility: hidden;
+}
+
 #board button.blank {
   visibility: hidden;
 }
@@ -188,6 +205,20 @@ button:disabled {
   background: #e9e0c9;
   padding: 10px;
   border-left: 4px solid #b48b43;
+}
+
+#game_summary {
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 4px;
+  background: #e9e0c9;
+  color: #28372d;
+  text-align: center;
+  font-weight: bold;
+}
+
+#game_summary[hidden] {
+  display: none;
 }
 
 #full {
