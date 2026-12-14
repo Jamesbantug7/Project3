@@ -159,6 +159,7 @@ function updateSettings() {
   document.body.classList.toggle('night', settings.elements.night.checked);
 
   board.classList.toggle('no-numbers', !settings.elements.numbers.checked);
+  board.style.backgroundImage = `url("${theme.image}")`;
 
   $('#goal').textContent = `${theme.name} puzzle`;
   $('#festive').textContent = `${values.board_size} × ${values.board_size} puzzle`;
